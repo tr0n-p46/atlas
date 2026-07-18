@@ -1,0 +1,8 @@
+# .gitignore — create this file with:
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+*.egg-info/
