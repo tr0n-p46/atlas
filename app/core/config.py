@@ -22,6 +22,13 @@ class Settings(BaseSettings):
 
     groq_api_key: str = Field(..., alias="GROQ_API_KEY")  # now a real class-level field
 
+    ollama_base_url: str = Field(default="http://localhost:11434/v1", alias="OLLAMA_BASE_URL")
+
+    database_url: str = Field(
+        default="postgresql+asyncpg://atlas:atlas@localhost:5432/atlas",
+        alias="DATABASE_URL",
+    )
+
     @property
     def providers(self) -> dict[str, ProviderConfig]:
         return {
@@ -33,7 +40,7 @@ class Settings(BaseSettings):
             ),
             "ollama": ProviderConfig(
                 type="openai_compatible",
-                base_url="http://localhost:11434/v1",
+                base_url=self.ollama_base_url,
                 api_key="ollama",
                 default_model="llama3.2",
             ),
