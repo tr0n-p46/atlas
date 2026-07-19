@@ -24,10 +24,18 @@ class Settings(BaseSettings):
 
     ollama_base_url: str = Field(default="http://localhost:11434/v1", alias="OLLAMA_BASE_URL")
 
+    kafka_bootstrap_servers: str = Field(default="localhost:9094", alias="KAFKA_BOOTSTRAP_SERVERS")
+
     database_url: str = Field(
         default="postgresql+asyncpg://atlas:atlas@localhost:5432/atlas",
         alias="DATABASE_URL",
     )
+
+    storage_dir: str = Field(default="./storage/uploads", alias="STORAGE_DIR")
+
+    embedding_model: str = Field(default="nomic-embed-text", alias="EMBEDDING_MODEL")
+    
+    embedding_dimensions: int = Field(default=768, alias="EMBEDDING_DIMENSIONS")
 
     @property
     def providers(self) -> dict[str, ProviderConfig]:

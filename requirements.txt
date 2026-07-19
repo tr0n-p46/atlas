@@ -6,3 +6,6 @@ openai>=2.46.0
 sqlalchemy[asyncio]>=2.0.51
 asyncpg>=0.31.0
 alembic>=1.18.5
+aiokafka>=0.12.0
+pgvector>=0.4.1
+python-multipart>=0.0.20
